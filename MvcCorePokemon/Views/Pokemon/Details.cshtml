@@ -1,0 +1,38 @@
+@model PokemonCard
+
+@{
+    ViewData["Title"] = "Detalles de " + Model?.Nombre;
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">Detalles de @Model.Nombre</h1>
+
+    <div class="row">
+        <div class="col-md-4 text-center mb-3 mb-md-0">
+            <img src="@Model.Imagen" class="img-fluid" alt="@Model.Nombre" />
+        </div>
+
+        <div class="col-md-8">
+            <h5 class="mb-3">@Model.Nombre</h5>
+
+            <dl class="row mb-3">
+                <dt class="col-4 fw-semibold">Nombre</dt>
+                <dd class="col-8">@Model.Nombre</dd>
+
+                <dt class="col-4 fw-semibold">Evolución</dt>
+                <dd class="col-8">@Model.Evolucion</dd>
+
+                <dt class="col-4 fw-semibold">PT</dt>
+                <dd class="col-8">@Model.Pt</dd>
+
+                <dt class="col-4 fw-semibold">Tipo</dt>
+                <dd class="col-8">@Model.Tipo</dd>
+
+                <dt class="col-4 fw-semibold">Rareza</dt>
+                <dd class="col-8">@Model.Rareza</dd>
+            </dl>
+
+            <a asp-controller="Pokemon" asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+        </div>
+    </div>
+</div>

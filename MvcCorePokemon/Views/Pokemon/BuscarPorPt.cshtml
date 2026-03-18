@@ -1,0 +1,42 @@
+@model List<PokemonCard>
+
+@{
+    ViewData["Title"] = "Buscar por PT";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">Buscar Pokémon por PT</h1>
+
+    <form method="get" asp-controller="Pokemon" asp-action="BuscarPorPt" class="row g-3 mb-4">
+        <div class="col-auto">
+            <label for="pt" class="col-form-label">PT:</label>
+        </div>
+        <div class="col-auto">
+            <input type="number" class="form-control" id="pt" name="pt" />
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Buscar</button>
+        </div>
+    </form>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+            @foreach (var pokemon in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        <img src="@pokemon.Imagen" class="card-img-top" alt="@pokemon.Nombre" />
+                        <div class="card-body">
+                            <h5 class="card-title">@pokemon.Nombre</h5>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">No hay resultados para el PT indicado.</div>
+    }
+</div>
